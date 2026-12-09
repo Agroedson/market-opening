@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080e19">
+<title>Market Opening | Global Sessions — V4.3</title>
+<style>
+:root{--bg:#080e19;--panel:#101a2a;--panel2:#142238;--line:#22344d;--muted:#8fa2bb;--text:#edf4ff;--blue:#4c9aff;--cyan:#4bd4d0;--green:#38d39f;--yellow:#f4c75e;--red:#ff6b78;--purple:#a78bfa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% -10%,#172b49 0,transparent 38%),var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+.wrap{max-width:1440px;margin:auto;padding:26px 24px 44px}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:13px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#2866bd,#36c9c2);display:grid;place-items:center;font-weight:900;color:white;font-size:18px;box-shadow:0 8px 30px #2364a644}.brand h1{font-size:18px;letter-spacing:.08em;margin:0}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:.16em;margin-top:2px}.topright{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.pill{border:1px solid var(--line);background:#101a2acc;padding:8px 12px;border-radius:99px;color:var(--muted);font-size:12px}.live-dot{display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;margin-right:7px;box-shadow:0 0 10px var(--green)}
+button,select{font:inherit;color:var(--text);background:#17263c;border:1px solid #2b4260;border-radius:9px;padding:9px 12px;cursor:pointer}button:hover{border-color:var(--blue);background:#1b3150}.primary{background:#1c5ca5;border-color:#347fcf}.hero{display:grid;grid-template-columns:1.35fr .85fr;gap:16px;margin-bottom:16px}.panel{background:linear-gradient(145deg,#111d2f,#0e1726);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 14px 40px #0002}.eyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700}.clockrow{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}.clock{font-size:clamp(38px,6vw,66px);font-weight:750;letter-spacing:-.055em;line-height:1.1;font-variant-numeric:tabular-nums;margin:7px 0}.date{color:var(--muted)}.nextbox{min-width:210px;text-align:right}.countdown{font-size:clamp(26px,4vw,42px);font-weight:750;color:var(--cyan);font-variant-numeric:tabular-nums;letter-spacing:-.04em}.nextname{font-weight:700;font-size:15px;margin-top:4px}.subtle{color:var(--muted);font-size:12px}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.stat{background:#0a1422;border:1px solid #1e3048;border-radius:11px;padding:12px}.stat b{display:block;font-size:19px;font-variant-numeric:tabular-nums}.stat span{color:var(--muted);font-size:11px}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 12px}.sectionhead h2{font-size:15px;margin:0;letter-spacing:.02em}.sectionhead p{margin:3px 0 0;color:var(--muted);font-size:11px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.session{position:relative;overflow:hidden;min-height:145px}.session:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--accent,var(--blue))}.sessiontop{display:flex;justify-content:space-between;gap:8px;align-items:center}.session h3{font-size:13px;margin:0}.tag{font-size:10px;padding:4px 7px;border-radius:99px;background:#1b2b41;color:#a9bed8;white-space:nowrap}.time{font-size:27px;font-weight:750;letter-spacing:-.04em;margin:12px 0 1px;font-variant-numeric:tabular-nums}.sessionfoot{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}.status{display:flex;align-items:center;gap:6px}.status i{width:6px;height:6px;border-radius:50%;background:var(--muted)}.status.open i{background:var(--green);box-shadow:0 0 8px var(--green)}.status.soon i{background:var(--yellow);box-shadow:0 0 8px var(--yellow)}
+.lower{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.table{width:100%;border-collapse:collapse;margin-top:8px}.table th{text-align:left;color:var(--muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:10px;border-bottom:1px solid var(--line)}.table td{padding:11px 10px;border-bottom:1px solid #1b2a3e;font-size:12px}.table tr:last-child td{border:0}.impact{font-size:10px;font-weight:800;letter-spacing:.06em;padding:4px 7px;border-radius:6px}.high{color:#ff8791;background:#54232c}.medium{color:#f6d17c;background:#493a1d}.feedstate{display:flex;align-items:flex-start;gap:12px;padding:15px;background:#0b1523;border:1px dashed #344861;border-radius:12px;margin-top:12px}.feedstate .ico{font-size:20px}.feedstate b{display:block;margin-bottom:3px}.feedstate p{margin:0;color:var(--muted);font-size:12px}.controls{display:grid;gap:12px}.controlrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #1d2b40}.controlrow:last-child{border:0}.controlrow label{font-size:12px}.controlrow small{display:block;color:var(--muted);font-size:10px}.switch{position:relative;width:40px;height:22px;display:inline-block;flex-shrink:0}.switch input{opacity:0;width:0;height:0}.slider{position:absolute;inset:0;border-radius:30px;background:#33445b;transition:.2s}.slider:before{content:"";position:absolute;width:16px;height:16px;left:3px;top:3px;border-radius:50%;background:white;transition:.2s}.switch input:checked+.slider{background:#2679c9}.switch input:checked+.slider:before{transform:translateX(18px)}.footnote{color:#73869f;font-size:10px;margin-top:18px;line-height:1.6}input:focus{outline:1px solid var(--blue);border-color:var(--blue)}.toast{position:fixed;bottom:18px;right:18px;background:#18304b;border:1px solid #39618a;color:white;padding:12px 16px;border-radius:10px;box-shadow:0 10px 35px #0008;display:none;max-width:320px;z-index:5}
+@media(max-width:950px){.grid{grid-template-columns:repeat(2,1fr)}.hero,.lower{grid-template-columns:1fr}.nextbox{text-align:left}.clockrow{align-items:flex-start;flex-direction:column}.nextbox{min-width:0}.top{align-items:flex-start;flex-direction:column}}
+@media(max-width:520px){.wrap{padding:18px 13px 30px}.grid{grid-template-columns:1fr 1fr;gap:8px}.panel{padding:15px}.session{min-height:130px;padding:13px}.time{font-size:23px}.session h3{font-size:12px}.tag{font-size:9px}.statgrid{gap:7px}.stat{padding:9px}.stat b{font-size:16px}.table th,.table td{padding:9px 6px}.topright{width:100%}}
+
+.ba-import{margin-top:14px;padding:14px;border:1px solid #29415f;border-radius:12px;background:#0b1523}.ba-import h3{margin:0 0 5px;font-size:13px}.ba-import p{margin:0 0 10px;color:var(--muted);font-size:11px;line-height:1.55}.ba-import textarea{width:100%;min-height:90px;resize:vertical;background:#081321;color:var(--text);border:1px solid #2b4260;border-radius:9px;padding:10px;font:12px/1.5 ui-monospace,Consolas,monospace}.ba-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:9px}.ba-tools input[type=date]{background:#081321;color:var(--text);border:1px solid #2b4260;border-radius:9px;padding:9px}.source-pill{display:inline-flex;align-items:center;gap:6px;border:1px solid #36516f;border-radius:99px;padding:4px 8px;color:#a9bed8;font-size:10px}.source-pill:before{content:'';width:6px;height:6px;border-radius:50%;background:var(--yellow)}
+
+</style>
+
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<meta name="theme-color" content="#080e19">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+ </head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="logo">M</div><div><h1>MARKET OPENING</h1><small>GLOBAL SESSIONS · ECONOMIC WATCH · V4.3</small></div></div>
+    <div class="topright"><span class="pill"><span class="live-dot"></span>PAINEL EM TEMPO REAL</span><span class="pill" id="todayDate">—</span><button id="enableAudio" class="primary">Ativar alertas sonoros</button></div>
+  </header>
+
+  <section class="hero">
+    <div class="panel">
+      <div class="eyebrow">Horário oficial do painel · Brasília (BRT)</div>
+      <div class="clockrow">
+        <div><div class="clock" id="brClock">--:--:--</div><div class="date" id="brDate">Carregando data...</div></div>
+        <div class="nextbox"><div class="eyebrow">Próxima abertura</div><div class="countdown" id="nextCountdown">--:--:--</div><div class="nextname" id="nextName">Calculando sessões...</div><div class="subtle" id="nextMeta">—</div></div>
+      </div>
+      <div class="statgrid">
+        <div class="stat"><b id="openCount">0</b><span>SESSÕES MAPEADAS</span></div>
+        <div class="stat"><b id="todayCount">0</b><span>EVENTOS HOJE</span></div>
+        <div class="stat"><b id="alertState">OFF</b><span>ALERTAS SONOROS</span></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="eyebrow">Resumo operacional</div>
+      <h2 style="font-size:18px;margin:8px 0 4px">Prepare-se para a próxima sessão</h2>
+      <p class="subtle" style="line-height:1.7;margin:0">Acompanhe as aberturas globais e receba avisos antes dos horários programados. Os horários são convertidos automaticamente para Brasília usando o fuso oficial de cada mercado.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px"><span class="tag">FUSOS AUTOMÁTICOS</span><span class="tag">DST CONSIDERADO</span><span class="tag">DESKTOP + MOBILE</span></div>
+    </div>
+  </section>
+
+  <div class="sectionhead"><div><h2>Sessões globais</h2><p>Horários previstos para a próxima ocorrência de cada sessão</p></div><span class="subtle">Fuso de exibição: America/Sao_Paulo</span></div>
+  <section class="grid" id="sessionGrid"></section>
+
+  <div class="lower" style="margin-top:18px">
+    <section class="panel">
+      <div class="sectionhead" style="margin:0 0 8px"><div><h2>Calendário econômico</h2><p>Monitoramento de notícias de médio e alto impacto</p></div><span class="tag">USD · EUR · GBP · JPY</span></div>
+      <div class="feedstate" id="feedState"><div class="ico">◷</div><div><b id="feedTitle">Integração Google Apps Script aguardando conexão</b><p id="feedMessage">Cole a URL do Web App do Apps Script terminada em /exec. A agenda será buscada pelo Apps Script no JSON público do Economicium. O provedor atualiza o snapshot semanalmente; o servidor verifica a fonte diariamente. Não é necessária chave de API.</p></div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0">
+        <input id="feedUrl" type="url" value="https://script.google.com/macros/s/AKfycbzipYtyQjzS2Nib2yj45MpcDEL2KtIVbP1-h0iCSIenG8M3uACytbz5DqtzA3y1VDBcvA/exec" placeholder="Cole aqui a URL /exec do Google Apps Script" style="flex:1;min-width:220px;background:#0a1422;color:var(--text);border:1px solid #2b4260;border-radius:9px;padding:10px">
+        <button id="saveFeed">Conectar Apps Script</button><button id="refreshFeed" class="primary">Ler agenda agora</button>
+        <label for="jsonImport" style="display:inline-flex;align-items:center;cursor:pointer;background:#17263c;border:1px solid #2b4260;border-radius:9px;padding:9px 12px">Importar JSON</label><input id="jsonImport" type="file" accept=".json,application/json" hidden>
+      </div>
+      <div class="ba-import">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3>Importação manual do BlackArrow (alternativa)</h3><span class="source-pill" id="calendarSource">Sem eventos importados</span></div>
+        <p>Teste a cópia das linhas do Calendário Econômico do BlackArrow: selecione as linhas, pressione Ctrl+C e cole aqui. O painel identifica horário, país, estrelas de impacto, nome do evento e, quando copiados em colunas, valores atual, previsão, anterior e consenso. O importador assume horário de Brasília (UTC−3). Se a plataforma não permitir copiar, testaremos outro formato.</p>
+        <textarea id="blackArrowPaste" placeholder="Cole aqui as linhas copiadas do Calendário Econômico (Ctrl+C)…"></textarea>
+        <div class="ba-tools"><label class="subtle" for="blackArrowDate">Data exibida no calendário:</label><input id="blackArrowDate" type="date"><button id="importBlackArrow" class="primary">Importar eventos</button><button id="clearEvents">Limpar agenda</button></div>
+        <div class="subtle" id="baImportStatus" style="margin-top:8px">Importação manual de teste. A ligação direta com o calendário do BlackArrow ainda não está documentada.</div>
+      </div>
+      <div class="subtle" id="lastUpdated">Sem dados carregados · atualização automática a cada 5 minutos após conectar</div>
+      <table class="table"><thead><tr><th>Horário</th><th>Evento</th><th>Moeda</th><th>Impacto</th></tr></thead><tbody id="newsRows"><tr><td colspan="4" class="subtle" style="text-align:center;padding:18px">Aguardando integração do calendário econômico.</td></tr></tbody></table>
+      <p class="footnote">Fonte de dados: <a href="https://economicium.com/data/economic-calendar.json" target="_blank" rel="noopener" style="color:#8fc7ff">Economicium</a>, com calendários publicados por agências estatísticas e bancos centrais. O provedor informa atualização semanal, às segundas-feiras por volta de 06:17 UTC; o Apps Script verifica o endpoint diariamente. Os impactos são editoriais. Esta fonte não fornece consenso, previsão, valor anterior ou resultado divulgado. A integração bloqueia eventos se o snapshot ultrapassar 9 dias sem atualização.</p>
+    </section>
+    <section class="panel">
+      <div class="sectionhead" style="margin:0 0 10px"><div><h2>Central de alertas</h2><p>Personalize os avisos do navegador</p></div></div>
+      <div class="controls">
+        <div class="controlrow"><div><label>Alertas de abertura</label><small>Avisar 10 minutos antes e na abertura</small></div><label class="switch"><input type="checkbox" id="sessionAlerts" checked><span class="slider"></span></label></div>
+        <div class="controlrow"><div><label>Notícias de alto impacto</label><small>Avisos em etapas: antecedência escolhida, 5 minutos e na hora do evento</small></div><label class="switch"><input type="checkbox" id="highAlerts" checked><span class="slider"></span></label></div>
+        <div class="controlrow"><div><label>Notícias de médio impacto</label><small>Aviso antecipado para eventos moderados</small></div><label class="switch"><input type="checkbox" id="mediumAlerts" checked><span class="slider"></span></label></div>
+        <div class="controlrow"><div><label>Antecedência dos alertas</label><small>Tempo antes da abertura/notícia</small></div><select id="leadTime"><option value="5">5 minutos</option><option value="10" selected>10 minutos</option><option value="15">15 minutos</option><option value="30">30 minutos</option></select></div>
+        <div class="controlrow"><div><label>Notificações do navegador</label><small id="permissionText">Permissão ainda não solicitada</small></div><button id="notifyPermission">Permitir</button></div>
+        <div class="feedstate" style="margin-top:4px"><div class="ico">🔔</div><div><b>Alertas fora da área visível</b><p>Os avisos do navegador podem aparecer mesmo com o painel minimizado ou em outra aba, desde que esta página continue aberta e o navegador não esteja suspenso. Ative também o som.</p></div></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button id="testSound">Testar som de abertura</button><button id="testNewsSound">Testar som de notícias</button></div>
+      </div>
+      <p class="footnote">Os alertas sonoros e notificações funcionam enquanto esta página estiver aberta (ou instalada como app e ativa, conforme o navegador). O navegador pode suspender páginas em segundo plano. Para alertas garantidos com a página fechada será necessária uma versão hospedada com serviço de notificações push.</p>
+    </section>
+  </div>
+  <p class="footnote">Versão 4.3 · Alertas escalonados + Economicium JSON + Google Apps Script · Os horários de referência seguem a tabela fornecida e são convertidos a partir dos fusos locais. Horários de feriados, sessões especiais e fechamentos extraordinários ainda precisam de uma fonte oficial de calendário de cada bolsa.</p>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const sessions=[
+ {id:'globex',name:'Abertura semanal / Globex',short:'Globex',detail:'Futuros CME · FX',zone:'America/Chicago',hour:17,minute:0,days:[0],color:'#a78bfa',note:'Domingo · abertura semanal'},
+ {id:'tokyo',name:'Abertura de Tóquio',short:'Tóquio',detail:'Sessão asiática',zone:'Asia/Tokyo',hour:9,minute:0,days:[1,2,3,4,5],color:'#4bd4d0',note:'Segunda a sexta'},
+ {id:'frankfurt',name:'Abertura de Frankfurt',short:'Frankfurt',detail:'Pré-Europa',zone:'Europe/Berlin',hour:9,minute:0,days:[1,2,3,4,5],color:'#4c9aff',note:'Segunda a sexta'},
+ {id:'london',name:'Abertura de Londres',short:'Londres',detail:'Sessão europeia',zone:'Europe/London',hour:8,minute:0,days:[1,2,3,4,5],color:'#38d39f',note:'Segunda a sexta'},
+ {id:'b3',name:'Abertura São Paulo (B3)',short:'B3 · São Paulo',detail:'Ibovespa · Dólar futuro',zone:'America/Sao_Paulo',hour:10,minute:0,days:[1,2,3,4,5],color:'#f4c75e',note:'Segunda a sexta'},
+ {id:'usdata',name:'Pré-mercado / Dados EUA',short:'Dados EUA',detail:'Indicadores macroeconômicos',zone:'America/New_York',hour:8,minute:30,days:[1,2,3,4,5],color:'#ff9f5a',note:'Referência de divulgação · 08:30 ET'},
+ {id:'nyse',name:'Abertura NYSE / Nasdaq',short:'Nova York',detail:'MNQ · MES · ações EUA',zone:'America/New_York',hour:9,minute:30,days:[1,2,3,4,5],color:'#ff6b78',note:'Abertura regular · 09:30 ET'}
+];
+const brFmt=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',weekday:'long',day:'2-digit',month:'long',year:'numeric'});
+const timeFmt=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit',hour12:false});
+function partsInZone(date,zone){const f=new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});return Object.fromEntries(f.formatToParts(date).filter(p=>p.type!=='literal').map(p=>[p.type,+p.value]));}
+function zonedToDate(y,m,d,h,min,zone){let guess=Date.UTC(y,m-1,d,h,min);for(let i=0;i<4;i++){const p=partsInZone(new Date(guess),zone);const represented=Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute);const wanted=Date.UTC(y,m-1,d,h,min);guess+=wanted-represented;}return new Date(guess);}
+function addDaysUTC(date,n){const x=new Date(Date.UTC(date.getUTCFullYear(),date.getUTCMonth(),date.getUTCDate()+n));return x;}
+function nextOccurrence(s,now){const p=partsInZone(now,s.zone);const localToday=new Date(Date.UTC(p.year,p.month-1,p.day));for(let add=0;add<9;add++){const day=addDaysUTC(localToday,add);const dow=day.getUTCDay();if(!s.days.includes(dow))continue;const event=zonedToDate(day.getUTCFullYear(),day.getUTCMonth()+1,day.getUTCDate(),s.hour,s.minute,s.zone);if(event>now-30000)return event;}return null;}
+function fmtTime(date){return new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit',hour12:false}).format(date);}
+function fmtDay(date){return new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',weekday:'short',day:'2-digit',month:'2-digit'}).format(date);}
+function duration(ms){let sec=Math.max(0,Math.floor(ms/1000)),h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return [h,m,s].map(v=>String(v).padStart(2,'0')).join(':');}
+let audioReady=false;let audioCtx=null;const fired=new Set();let lastToday='';
+function beep(freq=740,durationMs=220){if(!audioReady)return;try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.16,audioCtx.currentTime+.025);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+durationMs/1000);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+durationMs/1000+.03);}catch(e){}}
+function soundPattern(kind){if(kind==='news'){beep(520,150);setTimeout(()=>beep(760,150),190);setTimeout(()=>beep(980,240),380);}else if(kind==='urgent'){beep(740,130);setTimeout(()=>beep(980,150),160);setTimeout(()=>beep(1180,260),340);}else if(kind==='pre'){beep(620,180);setTimeout(()=>beep(820,220),240);}else{beep(900,160);setTimeout(()=>beep(680,260),220);}}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display='none',5000);}
+function notify(title,body,tag){if('Notification'in window&&Notification.permission==='granted'){try{new Notification(title,{body,tag:tag||title+body,renotify:false});}catch(e){}}toast(title+' — '+body);}
+function render(now){document.getElementById('brClock').textContent=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now);document.getElementById('brDate').textContent=brFmt.format(now);document.getElementById('todayDate').textContent=brFmt.format(now);
+ const occ=sessions.map(s=>({s,date:nextOccurrence(s,now)})).filter(x=>x.date).sort((a,b)=>a.date-b.date);
+ const next=occ[0];if(next){document.getElementById('nextCountdown').textContent=duration(next.date-now);document.getElementById('nextName').textContent=next.s.name;document.getElementById('nextMeta').textContent=fmtDay(next.date)+' · '+fmtTime(next.date)+' BRT';}
+ let open=0;const grid=document.getElementById('sessionGrid');grid.innerHTML='';
+ sessions.forEach(s=>{const date=nextOccurrence(s,now);const delta=date-now;const pre=Number(document.getElementById('leadTime').value)*60000;const isSoon=delta<=pre;const card=document.createElement('article');card.className='panel session';card.style.setProperty('--accent',s.color);card.innerHTML=`<div class="sessiontop"><h3>${s.short}</h3><span class="tag">${s.zone.split('/').pop().replace('_',' ')}</span></div><div class="time">${fmtTime(date)} <span style="font-size:11px;color:var(--muted);font-weight:500">BRT</span></div><div class="sessionfoot"><span>${s.note}</span><span class="status ${isSoon?'soon':''}"><i></i>${isSoon?'Em breve':'Agendada'}</span></div><div class="subtle" style="margin-top:7px">Em ${duration(delta)}</div>`;grid.appendChild(card);
+ const lead=Number(document.getElementById('leadTime').value)*60000;const key=s.id+'-'+date.toISOString();if(document.getElementById('sessionAlerts').checked&&audioReady){if(delta<=lead&&delta>0&&!fired.has(key+'-pre')){fired.add(key+'-pre');soundPattern('pre');notify('Abertura em '+document.getElementById('leadTime').value+' minutos',s.name+' às '+fmtTime(date)+' BRT');}if(delta<=1000&&delta>=-30000&&!fired.has(key+'-open')){fired.add(key+'-open');soundPattern('open');notify('Mercado abriu',s.name);}}
+ });
+ document.getElementById('openCount').textContent=sessions.length;document.getElementById('todayCount').textContent=occ.filter(x=>fmtDay(x.date)===fmtDay(now)).length;document.getElementById('alertState').textContent=audioReady?'ON':'OFF';
+}
+document.getElementById('enableAudio').addEventListener('click',async()=>{audioReady=true;audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();try{await audioCtx.resume();}catch(e){}beep(700,120);document.getElementById('enableAudio').textContent='Alertas sonoros ativados';document.getElementById('enableAudio').classList.remove('primary');toast('Som ativado. Os alertas serão monitorados mesmo enquanto você navega por outras áreas desta página.');});
+document.getElementById('testSound').addEventListener('click',()=>{if(!audioReady){toast('Clique primeiro em “Ativar alertas sonoros”.');return;}soundPattern('pre');});
+document.getElementById('testNewsSound').addEventListener('click',()=>{if(!audioReady){toast('Clique primeiro em “Ativar alertas sonoros”.');return;}soundPattern('news');});
+document.getElementById('notifyPermission').addEventListener('click',async()=>{if(!('Notification'in window)){toast('Este navegador não oferece notificações.');return;}const p=await Notification.requestPermission();document.getElementById('permissionText').textContent=p==='granted'?'Permissão concedida':p==='denied'?'Permissão bloqueada':'Permissão não concedida';toast('Permissão de notificação: '+p);});
+
+let economicEvents=[];const newsFired=(()=>{try{return new Set(JSON.parse(sessionStorage.getItem('moNewsFired')||'[]'));}catch(e){return new Set();}})();let feedTimer=null;let eventSourceLabel='';
+function markNewsFired(key){newsFired.add(key);try{sessionStorage.setItem('moNewsFired',JSON.stringify([...newsFired]));}catch(e){}}
+function saveEconomicEvents(){try{localStorage.setItem('marketOpeningEvents',JSON.stringify(economicEvents));localStorage.setItem('marketOpeningEventSource',eventSourceLabel);}catch(e){}}
+function localDateTimeISO(dateStr,timeStr){const [y,m,d]=dateStr.split('-').map(Number),[hh,mm]=timeStr.split(':').map(Number);return new Date(dateStr+'T'+String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0')+':00-03:00').toISOString();}
+function countryCurrency(code){const key=String(code||'').trim().toLowerCase();const map={US:'USD',USA:'USD','united states':'USD',EU:'EUR','euro area':'EUR',GB:'GBP',UK:'GBP','united kingdom':'GBP',JP:'JPY',Japan:'JPY',CA:'CAD',Canada:'CAD',AU:'AUD',Australia:'AUD',NZ:'NZD','new zealand':'NZD',CH:'CHF',Switzerland:'CHF',CN:'CNY',China:'CNY',BR:'BRL',Brazil:'BRL',DE:'EUR',Germany:'EUR',FR:'EUR',France:'EUR',IT:'EUR',Italy:'EUR',ES:'EUR',Spain:'EUR'};return map[code]||map[key]||String(code||'—').toUpperCase();}
+function parseBlackArrowRows(raw,dateStr){const rows=raw.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);const out=[];for(let ix=0;ix<rows.length;ix++){const line=rows[ix];if(/^(data|date|horário|horario)\b/i.test(line))continue;let time='',country='',stars='',event='',cells=line.includes('\t')?line.split('\t').map(x=>x.trim()):null;
+ if(cells&&cells.length>=4){time=(cells[0].match(/\b\d{1,2}:\d{2}\b/)||[])[0]||'';country=(cells[1].match(/\b[A-Z]{2,3}\b/)||[])[0]||'';stars=(cells[2].match(/[★*]{1,3}/)||[])[0]||'';event=cells[3]||'';}
+ if(!time||!event){const m=line.match(/(\d{1,2}:\d{2})\s+(?:[^A-Z]*?)?([A-Z]{2,3})\s+([★*]{1,3})\s+(.+)/);if(m){time=m[1];country=m[2];stars=m[3];event=m[4].split(/\s{2,}/)[0].trim();}}
+ if(!time||!event||!stars)continue;const count=(stars.match(/[★*]/g)||[]).length;const importance=count>=3?3:count===2?2:1;if(importance<2)continue;
+ const id='ba-'+dateStr+'-'+time+'-'+ix+'-'+event.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,24);out.push({id,date:localDateTimeISO(dateStr,time),event,country,currency:countryCurrency(country),importance,actual:cells?.[4]||'',forecast:cells?.[5]||'',previous:cells?.[6]||'',consensus:cells?.[7]||'',source:'BlackArrow'});
+ }return out;}
+function loadSavedEvents(){try{const raw=localStorage.getItem('marketOpeningEvents');if(raw){economicEvents=normalizeEvents(JSON.parse(raw));eventSourceLabel=localStorage.getItem('marketOpeningEventSource')||'Agenda salva neste navegador';renderNews();document.getElementById('calendarSource').textContent=eventSourceLabel;document.getElementById('lastUpdated').textContent='Agenda recuperada deste navegador · '+economicEvents.length+' eventos';}}catch(e){}}
+
+function impactValue(v){if(typeof v==='number')return v;if(v==null)return 0;const x=String(v).toLowerCase();if(x==='3'||x.includes('high')||x.includes('alto'))return 3;if(x==='2'||x.includes('medium')||x.includes('médio')||x.includes('medio'))return 2;return 1;}
+function eventDate(e){const raw=e.release_at_utc||e.releaseAtUtc||e.date||e.datetime||e.time;if(!raw)return null;const d=new Date(raw);return Number.isNaN(d.getTime())?null:d;}
+function escapeHtml(v){return String(v??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function setFeedStatus(title,message,ok=false){document.getElementById('feedTitle').textContent=title;document.getElementById('feedMessage').textContent=message;document.getElementById('feedState').style.borderColor=ok?'#28634f':'#344861';}
+function normalizeEvents(payload){const arr=Array.isArray(payload)?payload:(payload.events||payload.economicCalendar||(payload.data&&Array.isArray(payload.data.events)?payload.data.events:[]));return arr.map((e,i)=>{const country=e.country||e.Country||'';let date=e.release_at_utc||e.releaseAtUtc||e.datetime||e.Date||e.date||e.time;if(/^\d{4}-\d{2}-\d{2}$/.test(String(date||''))&&/^\d{2}:\d{2}$/.test(String(e.time||''))){date=String(date)+'T'+String(e.time)+':00Z';}return {id:String(e.id||e.CalendarId||e.calendarId||i),date:date,event:e.event||e.Event||e.name||e.title,country:country,currency:e.currency||e.Currency||e.currencyCode||countryCurrency(country),importance:impactValue(e.importance??e.Importance??e.impact),forecast:e.forecast||e.Forecast||e.estimate||'',previous:e.previous||e.Previous||e.prev||'',actual:e.actual||e.Actual||'',source:e.source||e.Source||'API'};}).filter(e=>eventDate(e)&&e.event&&e.importance>=2);}
+function renderNews(){const body=document.getElementById('newsRows');const now=Date.now();const list=economicEvents.filter(e=>eventDate(e).getTime()>now-60*60*1000).sort((a,b)=>eventDate(a)-eventDate(b));if(!list.length){body.innerHTML='<tr><td colspan="4" class="subtle" style="text-align:center;padding:18px">Nenhum evento médio/alto impacto carregado para o período.</td></tr>';return;}body.innerHTML=list.slice(0,40).map(e=>{const d=eventDate(e),level=e.importance>=3?'ALTO':'MÉDIO',cls=e.importance>=3?'high':'medium';const details=[e.country,e.forecast?'Prev. '+e.forecast:'',e.previous?'Ant. '+e.previous:''].filter(Boolean).join(' · ');return `<tr><td>${fmtTime(d)}<br><span class="subtle">${fmtDay(d)}</span></td><td><b>${escapeHtml(e.event)}</b><br><span class="subtle">${escapeHtml(details||'—')}</span></td><td>${escapeHtml(e.currency||'—')}</td><td><span class="impact ${cls}">${level}</span></td></tr>`;}).join('');}
+function fireEconomicAlert(e,stage,delta){
+ const d=eventDate(e),base='news-'+e.id+'-'+d.toISOString(),key=base+'-'+stage;
+ if(newsFired.has(key))return;
+ markNewsFired(key);
+ const high=e.importance>=3,mins=Math.max(0,Math.ceil(delta/60000));
+ let title='',pattern='news',body='';
+ if(stage==='lead'){title=(high?'ALTO IMPACTO':'MÉDIO IMPACTO')+' · evento em '+mins+' min';pattern='news';}
+ else if(stage==='five'){title='ATENÇÃO · notícia de ALTO impacto em até 5 min';pattern='urgent';}
+ else {title='AGORA · divulgação de notícia de ALTO impacto';pattern='open';}
+ body=e.event+' · '+(e.currency||e.country)+' · '+fmtTime(d)+' BRT';
+ if(audioReady)soundPattern(pattern);
+ notify(title,body,key);
+}
+function checkNewsAlerts(){
+ if(!economicEvents.length)return;
+ const lead=Math.max(5,Number(document.getElementById('leadTime').value))*60000,now=Date.now();
+ for(const e of economicEvents){
+  const high=e.importance>=3,medium=e.importance===2;
+  if(high&&!document.getElementById('highAlerts').checked)continue;
+  if(medium&&!document.getElementById('mediumAlerts').checked)continue;
+  if(!high&&!medium)continue;
+  const d=eventDate(e);if(!d)continue;
+  const delta=d.getTime()-now;
+  if(high){
+   if(delta>5*60000&&delta<=lead)fireEconomicAlert(e,'lead',delta);
+   else if(delta>0&&delta<=5*60000)fireEconomicAlert(e,'five',delta);
+   else if(delta<=0&&delta>=-5*60000)fireEconomicAlert(e,'now',delta);
+  }else if(delta>0&&delta<=lead){
+   const key='news-'+e.id+'-'+d.toISOString()+'-lead';
+   if(!newsFired.has(key)){markNewsFired(key);if(audioReady)soundPattern('news');notify('MÉDIO IMPACTO · evento em '+Math.max(1,Math.ceil(delta/60000))+' min',e.event+' · '+(e.currency||e.country)+' · '+fmtTime(d)+' BRT',key);}
+  }
+ }
+}
+const baDateInput=document.getElementById('blackArrowDate');{const n=new Date();baDateInput.value=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');}
+document.getElementById('importBlackArrow').addEventListener('click',()=>{const raw=document.getElementById('blackArrowPaste').value.trim(),dateStr=baDateInput.value;if(!raw){toast('Cole primeiro as linhas copiadas do BlackArrow.');return;}if(!dateStr){toast('Informe a data do calendário.');return;}const parsed=parseBlackArrowRows(raw,dateStr);if(!parsed.length){document.getElementById('baImportStatus').textContent='Não consegui reconhecer as linhas. Precisamos conferir como o BlackArrow copia as colunas.';toast('Nenhum evento médio/alto foi reconhecido.');return;}const keep=economicEvents.filter(e=>!(e.source==='BlackArrow'&&String(e.date||'').slice(0,10)===dateStr));economicEvents=[...keep,...parsed].sort((a,b)=>eventDate(a)-eventDate(b));eventSourceLabel='BlackArrow · importado '+new Date().toLocaleString('pt-BR');saveEconomicEvents();renderNews();document.getElementById('calendarSource').textContent='BlackArrow · '+parsed.length+' eventos';document.getElementById('baImportStatus').textContent=parsed.length+' eventos médios/altos importados para '+dateStr+'. Mantenha a página aberta e o som ativado para os alertas.';document.getElementById('lastUpdated').textContent='Importado do BlackArrow · '+new Date().toLocaleString('pt-BR');toast(parsed.length+' eventos importados.');});
+document.getElementById('clearEvents').addEventListener('click',()=>{economicEvents=[];eventSourceLabel='';saveEconomicEvents();renderNews();document.getElementById('calendarSource').textContent='Sem eventos importados';document.getElementById('baImportStatus').textContent='Agenda local limpa.';document.getElementById('lastUpdated').textContent='Sem dados carregados';});
+function fetchAppsScriptJsonp(url){return new Promise((resolve,reject)=>{const callback='moCalendarCallback_'+Date.now()+'_'+Math.floor(Math.random()*100000);const script=document.createElement('script');let finished=false;const cleanup=()=>{if(finished)return;finished=true;try{delete window[callback];}catch(e){window[callback]=undefined;}script.remove();};const timer=setTimeout(()=>{cleanup();reject(new Error('Tempo esgotado ao consultar o Google Apps Script.'));},20000);window[callback]=(data)=>{clearTimeout(timer);cleanup();resolve(data);};script.onerror=()=>{clearTimeout(timer);cleanup();reject(new Error('Não foi possível carregar o Web App. Confira se a implantação permite acesso a qualquer pessoa.'));};const join=url.includes('?')?'&':'?';script.src=url+join+'callback='+encodeURIComponent(callback)+'&_='+Date.now();document.head.appendChild(script);});}
+async function refreshFeed(){const url=document.getElementById('feedUrl').value.trim();if(!url){setFeedStatus('URL do Apps Script não configurada','Cole a URL do Web App terminada em /exec depois de publicar o projeto.');return;}setFeedStatus('Consultando agenda armazenada…','O dashboard está lendo o cache do Apps Script. A fonte Economicium publica um snapshot semanal; o servidor verifica o endpoint diariamente.');try{let payload;if(/script\.google\.com\/macros\/s\//i.test(url)){payload=await fetchAppsScriptJsonp(url);}else{const r=await fetch(url,{headers:{'Accept':'application/json'},cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);payload=await r.json();}if(!payload||payload.ok===false){if(payload&&payload.status==='stale'){economicEvents=[];eventSourceLabel='Fonte desatualizada — alertas bloqueados';saveEconomicEvents();renderNews();document.getElementById('calendarSource').textContent='Fonte desatualizada';document.getElementById('lastUpdated').textContent='Alertas bloqueados até a atualização da fonte.';}throw new Error((payload&&payload.message)||'O Apps Script ainda não tem uma agenda válida. Execute testConnection no editor.');}economicEvents=normalizeEvents(payload);eventSourceLabel=(payload.source||'Apps Script')+' · '+economicEvents.length+' eventos';saveEconomicEvents();renderNews();document.getElementById('calendarSource').textContent='Economicium · '+economicEvents.length+' eventos';const fetched=payload.fetchedAt?new Date(payload.fetchedAt).toLocaleString('pt-BR'):'horário não informado';const sourceDate=payload.sourceUpdatedAt||'não informada';document.getElementById('lastUpdated').textContent='Servidor consultado em '+fetched+' · snapshot da fonte: '+sourceDate+' · '+economicEvents.length+' eventos';const warnings=(payload.warnings||[]).join(' | ');const cadence=payload.sourceRefreshCadence||'atualização semanal informada pelo provedor';setFeedStatus('Calendário conectado',economicEvents.length+' eventos de médio/alto impacto recebidos. Fonte atualizada em '+sourceDate+'. Cadência da fonte: '+cadence+'. '+(warnings?'Avisos: '+warnings:''),true);}catch(err){setFeedStatus('Não foi possível ler a agenda',err.message);}}
+document.getElementById('saveFeed').addEventListener('click',()=>{const u=document.getElementById('feedUrl').value.trim();try{localStorage.setItem('marketOpeningFeedUrl',u);toast('Endereço da fonte salvo neste navegador.');}catch(e){toast('Não foi possível salvar a URL neste navegador.');}refreshFeed();});
+document.getElementById('refreshFeed').addEventListener('click',refreshFeed);
+document.getElementById('jsonImport').addEventListener('change',async ev=>{const file=ev.target.files&&ev.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());economicEvents=normalizeEvents(data);eventSourceLabel='JSON importado';saveEconomicEvents();renderNews();document.getElementById('calendarSource').textContent='JSON · '+economicEvents.length+' eventos';setFeedStatus('Arquivo importado',economicEvents.length+' eventos de médio/alto impacto carregados. Alertas podem ser testados com a página aberta.',true);document.getElementById('lastUpdated').textContent='Importado de '+file.name+' · '+new Date().toLocaleString('pt-BR');}catch(e){setFeedStatus('Arquivo JSON inválido','Confira se o arquivo contém uma lista de eventos em JSON.');}});
+loadSavedEvents();try{document.getElementById('feedUrl').value=localStorage.getItem('marketOpeningFeedUrl')||document.getElementById('feedUrl').value||'';}catch(e){}
+if(document.getElementById('feedUrl').value){refreshFeed();feedTimer=setInterval(refreshFeed,300000);}
+function updatePermission(){const p=('Notification'in window)?Notification.permission:'unsupported';document.getElementById('permissionText').textContent=p==='granted'?'Permissão concedida':p==='denied'?'Permissão bloqueada':p==='unsupported'?'Não suportado':'Permissão ainda não solicitada';}
+['sessionAlerts','highAlerts','mediumAlerts','leadTime'].forEach(id=>document.getElementById(id).addEventListener('change',()=>render(new Date())));
+updatePermission();render(new Date());checkNewsAlerts();setInterval(()=>render(new Date()),1000);setInterval(checkNewsAlerts,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkNewsAlerts();});window.addEventListener('focus',checkNewsAlerts);
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(err => console.warn('Service worker:', err)); });
+}
+</script>
+</body></html>
