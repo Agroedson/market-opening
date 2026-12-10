@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080e19">
-<title>Market Opening | Global Sessions — V4.3</title>
+<title>Market Opening | Global Sessions — V4.4</title>
 <style>
 :root{--bg:#080e19;--panel:#101a2a;--panel2:#142238;--line:#22344d;--muted:#8fa2bb;--text:#edf4ff;--blue:#4c9aff;--cyan:#4bd4d0;--green:#38d39f;--yellow:#f4c75e;--red:#ff6b78;--purple:#a78bfa}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% -10%,#172b49 0,transparent 38%),var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
@@ -28,7 +28,7 @@ button,select{font:inherit;color:var(--text);background:#17263c;border:1px solid
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="brand"><div class="logo">M</div><div><h1>MARKET OPENING</h1><small>GLOBAL SESSIONS · ECONOMIC WATCH · V4.3</small></div></div>
+    <div class="brand"><div class="logo">M</div><div><h1>MARKET OPENING</h1><small>GLOBAL SESSIONS · ECONOMIC WATCH · V4.4</small></div></div>
     <div class="topright"><span class="pill"><span class="live-dot"></span>PAINEL EM TEMPO REAL</span><span class="pill" id="todayDate">—</span><button id="enableAudio" class="primary">Ativar alertas sonoros</button></div>
   </header>
 
@@ -84,13 +84,13 @@ button,select{font:inherit;color:var(--text);background:#17263c;border:1px solid
         <div class="controlrow"><div><label>Notícias de médio impacto</label><small>Aviso antecipado para eventos moderados</small></div><label class="switch"><input type="checkbox" id="mediumAlerts" checked><span class="slider"></span></label></div>
         <div class="controlrow"><div><label>Antecedência dos alertas</label><small>Tempo antes da abertura/notícia</small></div><select id="leadTime"><option value="5">5 minutos</option><option value="10" selected>10 minutos</option><option value="15">15 minutos</option><option value="30">30 minutos</option></select></div>
         <div class="controlrow"><div><label>Notificações do navegador</label><small id="permissionText">Permissão ainda não solicitada</small></div><button id="notifyPermission">Permitir</button></div>
-        <div class="feedstate" style="margin-top:4px"><div class="ico">🔔</div><div><b>Alertas fora da área visível</b><p>Os avisos do navegador podem aparecer mesmo com o painel minimizado ou em outra aba, desde que esta página continue aberta e o navegador não esteja suspenso. Ative também o som.</p></div></div>
+        <div class="feedstate" style="margin-top:4px"><div class="ico">🔔</div><div><b>Alertas fora da área visível</b><p>Os avisos são exibidos pelo Service Worker como notificações do sistema, inclusive com o painel minimizado, desde que o navegador mantenha o serviço ativo. Ative também o som se desejar alertas sonoros.</p></div></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap"><button id="testSound">Testar som de abertura</button><button id="testNewsSound">Testar som de notícias</button></div>
       </div>
       <p class="footnote">Os alertas sonoros e notificações funcionam enquanto esta página estiver aberta (ou instalada como app e ativa, conforme o navegador). O navegador pode suspender páginas em segundo plano. Para alertas garantidos com a página fechada será necessária uma versão hospedada com serviço de notificações push.</p>
     </section>
   </div>
-  <p class="footnote">Versão 4.3 · Alertas escalonados + Economicium JSON + Google Apps Script · Os horários de referência seguem a tabela fornecida e são convertidos a partir dos fusos locais. Horários de feriados, sessões especiais e fechamentos extraordinários ainda precisam de uma fonte oficial de calendário de cada bolsa.</p>
+  <p class="footnote">Versão 4.4 · Notificações do sistema + alertas escalonados + Economicium JSON + Google Apps Script · Os horários de referência seguem a tabela fornecida e são convertidos a partir dos fusos locais. Horários de feriados, sessões especiais e fechamentos extraordinários ainda precisam de uma fonte oficial de calendário de cada bolsa.</p>
 </div>
 <div class="toast" id="toast"></div>
 <script>
@@ -116,20 +116,39 @@ let audioReady=false;let audioCtx=null;const fired=new Set();let lastToday='';
 function beep(freq=740,durationMs=220){if(!audioReady)return;try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.16,audioCtx.currentTime+.025);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+durationMs/1000);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+durationMs/1000+.03);}catch(e){}}
 function soundPattern(kind){if(kind==='news'){beep(520,150);setTimeout(()=>beep(760,150),190);setTimeout(()=>beep(980,240),380);}else if(kind==='urgent'){beep(740,130);setTimeout(()=>beep(980,150),160);setTimeout(()=>beep(1180,260),340);}else if(kind==='pre'){beep(620,180);setTimeout(()=>beep(820,220),240);}else{beep(900,160);setTimeout(()=>beep(680,260),220);}}
 function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display='none',5000);}
-function notify(title,body,tag){if('Notification'in window&&Notification.permission==='granted'){try{new Notification(title,{body,tag:tag||title+body,renotify:false});}catch(e){}}toast(title+' — '+body);}
+async function notify(title,body,tag){
+ const message=String(body||'');
+ toast(title+' — '+message);
+ if(!('Notification' in window) || Notification.permission!=='granted') return;
+ try{
+  if(!('serviceWorker' in navigator)) throw new Error('Service Worker indisponível');
+  const registration=await navigator.serviceWorker.ready;
+  await registration.showNotification(title,{
+   body:message,
+   icon:'./icons/icon-192.png',
+   badge:'./icons/icon-192.png',
+   tag:tag||('market-opening-'+Date.now()),
+   renotify:false,
+   requireInteraction:true,
+   data:{url:'./'}
+  });
+ }catch(error){
+  console.warn('Não foi possível exibir a notificação do sistema:',error);
+ }
+}
 function render(now){document.getElementById('brClock').textContent=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now);document.getElementById('brDate').textContent=brFmt.format(now);document.getElementById('todayDate').textContent=brFmt.format(now);
  const occ=sessions.map(s=>({s,date:nextOccurrence(s,now)})).filter(x=>x.date).sort((a,b)=>a.date-b.date);
  const next=occ[0];if(next){document.getElementById('nextCountdown').textContent=duration(next.date-now);document.getElementById('nextName').textContent=next.s.name;document.getElementById('nextMeta').textContent=fmtDay(next.date)+' · '+fmtTime(next.date)+' BRT';}
  let open=0;const grid=document.getElementById('sessionGrid');grid.innerHTML='';
  sessions.forEach(s=>{const date=nextOccurrence(s,now);const delta=date-now;const pre=Number(document.getElementById('leadTime').value)*60000;const isSoon=delta<=pre;const card=document.createElement('article');card.className='panel session';card.style.setProperty('--accent',s.color);card.innerHTML=`<div class="sessiontop"><h3>${s.short}</h3><span class="tag">${s.zone.split('/').pop().replace('_',' ')}</span></div><div class="time">${fmtTime(date)} <span style="font-size:11px;color:var(--muted);font-weight:500">BRT</span></div><div class="sessionfoot"><span>${s.note}</span><span class="status ${isSoon?'soon':''}"><i></i>${isSoon?'Em breve':'Agendada'}</span></div><div class="subtle" style="margin-top:7px">Em ${duration(delta)}</div>`;grid.appendChild(card);
- const lead=Number(document.getElementById('leadTime').value)*60000;const key=s.id+'-'+date.toISOString();if(document.getElementById('sessionAlerts').checked&&audioReady){if(delta<=lead&&delta>0&&!fired.has(key+'-pre')){fired.add(key+'-pre');soundPattern('pre');notify('Abertura em '+document.getElementById('leadTime').value+' minutos',s.name+' às '+fmtTime(date)+' BRT');}if(delta<=1000&&delta>=-30000&&!fired.has(key+'-open')){fired.add(key+'-open');soundPattern('open');notify('Mercado abriu',s.name);}}
+ const lead=Number(document.getElementById('leadTime').value)*60000;const key=s.id+'-'+date.toISOString();if(document.getElementById('sessionAlerts').checked){if(delta<=lead&&delta>0&&!fired.has(key+'-pre')){fired.add(key+'-pre');if(audioReady)soundPattern('pre');notify('Abertura em '+document.getElementById('leadTime').value+' minutos',s.name+' às '+fmtTime(date)+' BRT · '+fmtDay(date));}if(delta<=1000&&delta>=-30000&&!fired.has(key+'-open')){fired.add(key+'-open');if(audioReady)soundPattern('open');notify('Mercado abriu',s.name+' · '+fmtTime(date)+' BRT');}}
  });
  document.getElementById('openCount').textContent=sessions.length;document.getElementById('todayCount').textContent=occ.filter(x=>fmtDay(x.date)===fmtDay(now)).length;document.getElementById('alertState').textContent=audioReady?'ON':'OFF';
 }
 document.getElementById('enableAudio').addEventListener('click',async()=>{audioReady=true;audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();try{await audioCtx.resume();}catch(e){}beep(700,120);document.getElementById('enableAudio').textContent='Alertas sonoros ativados';document.getElementById('enableAudio').classList.remove('primary');toast('Som ativado. Os alertas serão monitorados mesmo enquanto você navega por outras áreas desta página.');});
 document.getElementById('testSound').addEventListener('click',()=>{if(!audioReady){toast('Clique primeiro em “Ativar alertas sonoros”.');return;}soundPattern('pre');});
 document.getElementById('testNewsSound').addEventListener('click',()=>{if(!audioReady){toast('Clique primeiro em “Ativar alertas sonoros”.');return;}soundPattern('news');});
-document.getElementById('notifyPermission').addEventListener('click',async()=>{if(!('Notification'in window)){toast('Este navegador não oferece notificações.');return;}const p=await Notification.requestPermission();document.getElementById('permissionText').textContent=p==='granted'?'Permissão concedida':p==='denied'?'Permissão bloqueada':'Permissão não concedida';toast('Permissão de notificação: '+p);});
+document.getElementById('notifyPermission').addEventListener('click',async()=>{if(!('Notification'in window)){toast('Este navegador não oferece notificações.');return;}const p=await Notification.requestPermission();document.getElementById('permissionText').textContent=p==='granted'?'Permissão concedida':p==='denied'?'Permissão bloqueada':'Permissão não concedida';if(p==='granted'&&'serviceWorker'in navigator){try{await navigator.serviceWorker.ready;toast('Permissão concedida. Notificações do sistema prontas.');}catch(e){toast('Permissão concedida, mas o Service Worker ainda não está pronto.');}}else{toast('Permissão de notificação: '+p);}});
 
 let economicEvents=[];const newsFired=(()=>{try{return new Set(JSON.parse(sessionStorage.getItem('moNewsFired')||'[]'));}catch(e){return new Set();}})();let feedTimer=null;let eventSourceLabel='';
 function markNewsFired(key){newsFired.add(key);try{sessionStorage.setItem('moNewsFired',JSON.stringify([...newsFired]));}catch(e){}}
