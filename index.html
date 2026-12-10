@@ -28,7 +28,7 @@ button,select{font:inherit;color:var(--text);background:#17263c;border:1px solid
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="brand"><div class="logo">M</div><div><h1>MARKET OPENING</h1><small>GLOBAL SESSIONS · ECONOMIC WATCH · V4.4</small></div></div>
+    <div class="brand"><div class="logo">M</div><div><h1>MARKET OPENING</h1><small>GLOBAL SESSIONS · ECONOMIC WATCH · V4.5</small></div></div>
     <div class="topright"><span class="pill"><span class="live-dot"></span>PAINEL EM TEMPO REAL</span><span class="pill" id="todayDate">—</span><button id="enableAudio" class="primary">Ativar alertas sonoros</button></div>
   </header>
 
@@ -53,7 +53,7 @@ button,select{font:inherit;color:var(--text);background:#17263c;border:1px solid
     </div>
   </section>
 
-  <div class="sectionhead"><div><h2>Sessões globais</h2><p>Horários previstos para a próxima ocorrência de cada sessão</p></div><span class="subtle">Fuso de exibição: America/Sao_Paulo</span></div>
+  <div class="sectionhead"><div><h2>Sessões globais</h2><p>9 bolsas e sessões globais · horários locais convertidos para Brasília</p></div><span class="subtle">Fuso de exibição: America/Sao_Paulo</span></div>
   <section class="grid" id="sessionGrid"></section>
 
   <div class="lower" style="margin-top:18px">
@@ -90,18 +90,20 @@ button,select{font:inherit;color:var(--text);background:#17263c;border:1px solid
       <p class="footnote">Os alertas sonoros e notificações funcionam enquanto esta página estiver aberta (ou instalada como app e ativa, conforme o navegador). O navegador pode suspender páginas em segundo plano. Para alertas garantidos com a página fechada será necessária uma versão hospedada com serviço de notificações push.</p>
     </section>
   </div>
-  <p class="footnote">Versão 4.4 · Notificações do sistema + alertas escalonados + Economicium JSON + Google Apps Script · Os horários de referência seguem a tabela fornecida e são convertidos a partir dos fusos locais. Horários de feriados, sessões especiais e fechamentos extraordinários ainda precisam de uma fonte oficial de calendário de cada bolsa.</p>
+  <p class="footnote">Versão 4.5 · 9 mercados globais + notificações do sistema + alertas escalonados + Economicium JSON + Google Apps Script · Horários regulares convertidos automaticamente pelos fusos locais. Situação aberta/fechada é indicativa e não considera feriados, leilões, suspensões ou sessões especiais.</p>
 </div>
 <div class="toast" id="toast"></div>
 <script>
 const sessions=[
- {id:'globex',name:'Abertura semanal / Globex',short:'Globex',detail:'Futuros CME · FX',zone:'America/Chicago',hour:17,minute:0,days:[0],color:'#a78bfa',note:'Domingo · abertura semanal'},
- {id:'tokyo',name:'Abertura de Tóquio',short:'Tóquio',detail:'Sessão asiática',zone:'Asia/Tokyo',hour:9,minute:0,days:[1,2,3,4,5],color:'#4bd4d0',note:'Segunda a sexta'},
- {id:'frankfurt',name:'Abertura de Frankfurt',short:'Frankfurt',detail:'Pré-Europa',zone:'Europe/Berlin',hour:9,minute:0,days:[1,2,3,4,5],color:'#4c9aff',note:'Segunda a sexta'},
- {id:'london',name:'Abertura de Londres',short:'Londres',detail:'Sessão europeia',zone:'Europe/London',hour:8,minute:0,days:[1,2,3,4,5],color:'#38d39f',note:'Segunda a sexta'},
- {id:'b3',name:'Abertura São Paulo (B3)',short:'B3 · São Paulo',detail:'Ibovespa · Dólar futuro',zone:'America/Sao_Paulo',hour:10,minute:0,days:[1,2,3,4,5],color:'#f4c75e',note:'Segunda a sexta'},
- {id:'usdata',name:'Pré-mercado / Dados EUA',short:'Dados EUA',detail:'Indicadores macroeconômicos',zone:'America/New_York',hour:8,minute:30,days:[1,2,3,4,5],color:'#ff9f5a',note:'Referência de divulgação · 08:30 ET'},
- {id:'nyse',name:'Abertura NYSE / Nasdaq',short:'Nova York',detail:'MNQ · MES · ações EUA',zone:'America/New_York',hour:9,minute:30,days:[1,2,3,4,5],color:'#ff6b78',note:'Abertura regular · 09:30 ET'}
+ {id:'hkex',name:'Abertura da Bolsa de Hong Kong (HKEX)',short:'HKEX · Hong Kong',detail:'Ações · sessão asiática',zone:'Asia/Hong_Kong',hour:9,minute:30,days:[1,2,3,4,5],windows:[[570,720],[780,960]],color:'#4bd4d0',note:'09:30 local · pausa 12:00–13:00'},
+ {id:'asx',name:'Abertura da Australian Securities Exchange (ASX)',short:'ASX · Sydney',detail:'Ações · sessão australiana',zone:'Australia/Sydney',hour:10,minute:0,days:[1,2,3,4,5],windows:[[600,960]],color:'#38d39f',note:'10:00 local · segunda a sexta'},
+ {id:'jpx',name:'Abertura da Bolsa de Tóquio (JPX)',short:'JPX · Tóquio',detail:'Ações · sessão japonesa',zone:'Asia/Tokyo',hour:9,minute:0,days:[1,2,3,4,5],windows:[[540,690],[750,930]],color:'#4bd4d0',note:'09:00 local · pausa 11:30–12:30'},
+ {id:'cme',name:'Abertura diária do CME Globex',short:'CME · Chicago',detail:'Futuros · Globex',zone:'America/Chicago',hour:17,minute:0,days:[0,1,2,3,4],windows:[],color:'#a78bfa',note:'17:00 local · domingo a quinta'},
+ {id:'nyse',name:'Abertura da New York Stock Exchange (NYSE)',short:'NYSE · New York',detail:'Ações · mercado americano',zone:'America/New_York',hour:9,minute:30,days:[1,2,3,4,5],windows:[[570,960]],color:'#ff6b78',note:'09:30 local · segunda a sexta'},
+ {id:'nasdaq',name:'Abertura da Nasdaq',short:'NASDAQ · New York',detail:'Ações e tecnologia · mercado americano',zone:'America/New_York',hour:9,minute:30,days:[1,2,3,4,5],windows:[[570,960]],color:'#ff9f5a',note:'09:30 local · segunda a sexta'},
+ {id:'b3',name:'Abertura da B3 · São Paulo',short:'B3 · São Paulo',detail:'Ibovespa · ações',zone:'America/Sao_Paulo',hour:10,minute:0,days:[1,2,3,4,5],windows:[[600,1020]],color:'#f4c75e',note:'10:00 BRT · horário de referência'},
+ {id:'frankfurt',name:'Abertura da Bolsa de Frankfurt (FWB/Xetra)',short:'FWB · Frankfurt',detail:'Ações · sessão europeia',zone:'Europe/Berlin',hour:9,minute:0,days:[1,2,3,4,5],windows:[[540,1050]],color:'#4c9aff',note:'09:00 local · segunda a sexta'},
+ {id:'london',name:'Abertura da London Stock Exchange (LSE)',short:'LSE · Londres',detail:'Ações · sessão britânica',zone:'Europe/London',hour:8,minute:0,days:[1,2,3,4,5],windows:[[480,990]],color:'#38d39f',note:'08:00 local · segunda a sexta'}
 ];
 const brFmt=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',weekday:'long',day:'2-digit',month:'long',year:'numeric'});
 const timeFmt=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit',hour12:false});
@@ -109,6 +111,7 @@ function partsInZone(date,zone){const f=new Intl.DateTimeFormat('en-CA',{timeZon
 function zonedToDate(y,m,d,h,min,zone){let guess=Date.UTC(y,m-1,d,h,min);for(let i=0;i<4;i++){const p=partsInZone(new Date(guess),zone);const represented=Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute);const wanted=Date.UTC(y,m-1,d,h,min);guess+=wanted-represented;}return new Date(guess);}
 function addDaysUTC(date,n){const x=new Date(Date.UTC(date.getUTCFullYear(),date.getUTCMonth(),date.getUTCDate()+n));return x;}
 function nextOccurrence(s,now){const p=partsInZone(now,s.zone);const localToday=new Date(Date.UTC(p.year,p.month-1,p.day));for(let add=0;add<9;add++){const day=addDaysUTC(localToday,add);const dow=day.getUTCDay();if(!s.days.includes(dow))continue;const event=zonedToDate(day.getUTCFullYear(),day.getUTCMonth()+1,day.getUTCDate(),s.hour,s.minute,s.zone);if(event>now-30000)return event;}return null;}
+function isMarketOpen(s,now){const p=partsInZone(now,s.zone),dow=new Date(Date.UTC(p.year,p.month-1,p.day)).getUTCDay(),minute=p.hour*60+p.minute;if(!s.days.includes(dow))return false;if(s.id==='cme'){if(dow===0)return minute>=17*60;if(dow>=1&&dow<=4)return minute<16*60||minute>=17*60;if(dow===5)return minute<16*60;return false;}return (s.windows||[]).some(([a,b])=>minute>=a&&minute<b); }
 function fmtTime(date){return new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit',hour12:false}).format(date);}
 function fmtDay(date){return new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',weekday:'short',day:'2-digit',month:'2-digit'}).format(date);}
 function duration(ms){let sec=Math.max(0,Math.floor(ms/1000)),h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return [h,m,s].map(v=>String(v).padStart(2,'0')).join(':');}
@@ -140,7 +143,7 @@ function render(now){document.getElementById('brClock').textContent=new Intl.Dat
  const occ=sessions.map(s=>({s,date:nextOccurrence(s,now)})).filter(x=>x.date).sort((a,b)=>a.date-b.date);
  const next=occ[0];if(next){document.getElementById('nextCountdown').textContent=duration(next.date-now);document.getElementById('nextName').textContent=next.s.name;document.getElementById('nextMeta').textContent=fmtDay(next.date)+' · '+fmtTime(next.date)+' BRT';}
  let open=0;const grid=document.getElementById('sessionGrid');grid.innerHTML='';
- sessions.forEach(s=>{const date=nextOccurrence(s,now);const delta=date-now;const pre=Number(document.getElementById('leadTime').value)*60000;const isSoon=delta<=pre;const card=document.createElement('article');card.className='panel session';card.style.setProperty('--accent',s.color);card.innerHTML=`<div class="sessiontop"><h3>${s.short}</h3><span class="tag">${s.zone.split('/').pop().replace('_',' ')}</span></div><div class="time">${fmtTime(date)} <span style="font-size:11px;color:var(--muted);font-weight:500">BRT</span></div><div class="sessionfoot"><span>${s.note}</span><span class="status ${isSoon?'soon':''}"><i></i>${isSoon?'Em breve':'Agendada'}</span></div><div class="subtle" style="margin-top:7px">Em ${duration(delta)}</div>`;grid.appendChild(card);
+ sessions.forEach(s=>{const date=nextOccurrence(s,now);const delta=date-now;const pre=Number(document.getElementById('leadTime').value)*60000;const isSoon=delta<=pre;const marketOpen=isMarketOpen(s,now);const card=document.createElement('article');card.className='panel session';card.style.setProperty('--accent',s.color);card.innerHTML=`<div class="sessiontop"><h3>${s.short}</h3><span class="tag">${s.zone.split('/').pop().replace('_',' ')}</span></div><div class="time">${fmtTime(date)} <span style="font-size:11px;color:var(--muted);font-weight:500">BRT</span></div><div class="sessionfoot"><span>${s.note}</span><span class="status ${marketOpen?'open':isSoon?'soon':''}"><i></i>${marketOpen?'Aberto agora':isSoon?'Próxima abertura':'Fechado'}</span></div><div class="subtle" style="margin-top:7px">${marketOpen?'Próxima abertura em '+duration(delta):'Abre em '+duration(delta)}</div>`;grid.appendChild(card);
  const lead=Number(document.getElementById('leadTime').value)*60000;const key=s.id+'-'+date.toISOString();if(document.getElementById('sessionAlerts').checked){if(delta<=lead&&delta>0&&!fired.has(key+'-pre')){fired.add(key+'-pre');if(audioReady)soundPattern('pre');notify('Abertura em '+document.getElementById('leadTime').value+' minutos',s.name+' às '+fmtTime(date)+' BRT · '+fmtDay(date));}if(delta<=1000&&delta>=-30000&&!fired.has(key+'-open')){fired.add(key+'-open');if(audioReady)soundPattern('open');notify('Mercado abriu',s.name+' · '+fmtTime(date)+' BRT');}}
  });
  document.getElementById('openCount').textContent=sessions.length;document.getElementById('todayCount').textContent=occ.filter(x=>fmtDay(x.date)===fmtDay(now)).length;document.getElementById('alertState').textContent=audioReady?'ON':'OFF';
