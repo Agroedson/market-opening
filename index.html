@@ -84,7 +84,7 @@ button,select{font:inherit;color:var(--text);background:#17263c;border:1px solid
         <div class="controlrow"><div><label>Notícias de médio impacto</label><small>Aviso antecipado para eventos moderados</small></div><label class="switch"><input type="checkbox" id="mediumAlerts" checked><span class="slider"></span></label></div>
         <div class="controlrow"><div><label>Antecedência dos alertas</label><small>Tempo antes da abertura/notícia</small></div><select id="leadTime"><option value="5">5 minutos</option><option value="10" selected>10 minutos</option><option value="15">15 minutos</option><option value="30">30 minutos</option></select></div>
         <div class="controlrow"><div><label>Notificações do navegador</label><small id="permissionText">Permissão ainda não solicitada</small></div><button id="notifyPermission">Permitir</button></div>
-        <div class="feedstate" style="margin-top:4px"><div class="ico">🔔</div><div><b>Alertas fora da área visível</b><p>Os avisos são exibidos pelo Service Worker como notificações do sistema, inclusive com o painel minimizado, desde que o navegador mantenha o serviço ativo. Ative também o som se desejar alertas sonoros.</p></div></div>
+        <div class="feedstate" style="margin-top:4px"><div class="ico">🔔</div><div><b>Alertas fora da área visível</b><p>Os avisos são enviados ao Service Worker como notificações do sistema. Podem aparecer com o painel minimizado enquanto o navegador mantiver a página ativa em segundo plano. Ative também o som se desejar alertas sonoros.</p></div></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap"><button id="testSound">Testar som de abertura</button><button id="testNewsSound">Testar som de notícias</button></div>
       </div>
       <p class="footnote">Os alertas sonoros e notificações funcionam enquanto esta página estiver aberta (ou instalada como app e ativa, conforme o navegador). O navegador pode suspender páginas em segundo plano. Para alertas garantidos com a página fechada será necessária uma versão hospedada com serviço de notificações push.</p>
@@ -128,18 +128,52 @@ function soundPattern(kind){if(kind==='news'){beep(520,150);setTimeout(()=>beep(
 function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display='none',5000);}
 async function notify(title,body,tag){
  const message=String(body||'');
+ const notificationTag=tag||('market-opening-'+Date.now());
  toast(title+' — '+message);
- if(!('Notification' in window) || Notification.permission!=='granted') return;
+
+ if(!('Notification' in window)){
+   toast('Este navegador não oferece notificações do sistema. '+title+' — '+message);
+   return false;
+ }
+ if(Notification.permission!=='granted'){
+   toast('Notificação não exibida: permissão do navegador = '+Notification.permission+'. Clique em “Permitir”.');
+   return false;
+ }
+
  try{
-  if(!('serviceWorker' in navigator)) throw new Error('Service Worker indisponível');
-  const registration=await navigator.serviceWorker.ready;
-  await registration.showNotification(title,{
-   body:message, icon:'./icons/icon-192.png', badge:'./icons/icon-192.png',
-   tag:tag||('market-opening-'+Date.now()), renotify:false,
-   requireInteraction:true, timestamp:Date.now(), vibrate:[180,80,180],
-   data:{url:'./',source:'MARKET OPENING'}
-  });
- }catch(error){console.warn('Não foi possível exibir a notificação do sistema:',error);}
+   if(!('serviceWorker' in navigator)) throw new Error('Service Worker indisponível');
+   const registration=await navigator.serviceWorker.ready;
+
+   // Usa o canal SHOW_NOTIFICATION já implementado no sw.js.
+   if(registration.active){
+     registration.active.postMessage({
+       type:'SHOW_NOTIFICATION',
+       title:String(title),
+       body:message,
+       tag:notificationTag,
+       url:'./',
+       eventId:notificationTag
+     });
+     return true;
+   }
+
+   // Fallback caso ainda não exista um worker ativo.
+   await registration.showNotification(String(title),{
+     body:message,
+     icon:'./icons/icon-192.png',
+     badge:'./icons/icon-192.png',
+     tag:notificationTag,
+     renotify:true,
+     requireInteraction:true,
+     timestamp:Date.now(),
+     data:{url:'./',eventId:notificationTag,source:'MARKET OPENING'}
+   });
+   return true;
+ }catch(error){
+   console.error('Falha ao exibir notificação do MARKET OPENING:',error);
+   toast('Falha na notificação do sistema: '+(error.message||error));
+   return false;
+ }
 }
 function render(now){document.getElementById('brClock').textContent=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now);document.getElementById('brDate').textContent=brFmt.format(now);document.getElementById('todayDate').textContent=brFmt.format(now);
  const occ=sessions.map(s=>({s,date:nextOccurrence(s,now)})).filter(x=>x.date).sort((a,b)=>a.date-b.date);
