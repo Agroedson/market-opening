@@ -17,6 +17,30 @@ button,select{font:inherit;color:var(--text);background:#17263c;border:1px solid
 
 .ba-import{margin-top:14px;padding:14px;border:1px solid #29415f;border-radius:12px;background:#0b1523}.ba-import h3{margin:0 0 5px;font-size:13px}.ba-import p{margin:0 0 10px;color:var(--muted);font-size:11px;line-height:1.55}.ba-import textarea{width:100%;min-height:90px;resize:vertical;background:#081321;color:var(--text);border:1px solid #2b4260;border-radius:9px;padding:10px;font:12px/1.5 ui-monospace,Consolas,monospace}.ba-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:9px}.ba-tools input[type=date]{background:#081321;color:var(--text);border:1px solid #2b4260;border-radius:9px;padding:9px}.source-pill{display:inline-flex;align-items:center;gap:6px;border:1px solid #36516f;border-radius:99px;padding:4px 8px;color:#a9bed8;font-size:10px}.source-pill:before{content:'';width:6px;height:6px;border-radius:50%;background:var(--yellow)}
 
+
+
+/* Tema claro: preserva os estados verde/vermelho dos mercados e os alertas. */
+body[data-theme="light"]{--bg:#edf3fa;--panel:#ffffff;--panel2:#f4f7fb;--line:#cbd7e5;--muted:#5d7088;--text:#17263a;--blue:#2563eb;--cyan:#0891b2;background:radial-gradient(ellipse at 15% -10%,#d8e9ff 0,transparent 38%),var(--bg);color:var(--text)}
+body[data-theme="light"] .pill{background:#ffffffd9;border-color:#cbd7e5;color:#52657d}
+body[data-theme="light"] button,body[data-theme="light"] select{color:#17263a;background:#f3f7fc;border-color:#c3d1e2}
+body[data-theme="light"] button:hover{background:#e5eef9;border-color:#6b9de0}
+body[data-theme="light"] .primary{background:#dbeafe;border-color:#8bb7ef;color:#174a8b}
+body[data-theme="light"] .panel{background:linear-gradient(145deg,#ffffff,#f5f8fc);border-color:#cbd7e5;box-shadow:0 12px 32px #33415512}
+body[data-theme="light"] .stat{background:#f1f5fa;border-color:#d5dfeb}
+body[data-theme="light"] .tag{background:#e5edf7;color:#405873}
+body[data-theme="light"] .table td{border-bottom-color:#dce5ef}
+body[data-theme="light"] .feedstate{background:#f4f8fc;border-color:#b8c9dc}
+body[data-theme="light"] .ba-import{background:#f4f8fc;border-color:#cbd7e5}
+body[data-theme="light"] .ba-import textarea,body[data-theme="light"] .ba-tools input[type="date"]{background:#fff;color:#17263a;border-color:#c3d1e2}
+body[data-theme="light"] .source-pill{border-color:#c3d1e2;color:#52657d}
+body[data-theme="light"] .toast{background:#e4effc;border-color:#9bbce2;color:#17365c;box-shadow:0 10px 30px #33415522}
+body[data-theme="light"] .session.market-open{box-shadow:0 0 0 1px #38d39f22,0 8px 22px #38d39f16}
+body[data-theme="light"] .session.market-closed{box-shadow:0 0 0 1px #ff6b7822,0 8px 22px #ff6b7814}
+body[data-theme="light"] .impact.high{color:#a52636;background:#ffe1e5}
+body[data-theme="light"] .impact.medium{color:#875d08;background:#fff0c2}
+body[data-theme="light"] .switch .slider{background:#a9b8ca}
+body[data-theme="light"] .switch input:checked+.slider{background:#2679c9}
+
 </style>
 
 <link rel="manifest" href="./manifest.webmanifest">
@@ -29,7 +53,7 @@ button,select{font:inherit;color:var(--text);background:#17263c;border:1px solid
 <div class="wrap">
   <header class="top">
     <div class="brand"><div class="logo">M</div><div><h1>MARKET OPENING</h1><small>GLOBAL SESSIONS · ECONOMIC WATCH · V4.6</small></div></div>
-    <div class="topright"><span class="pill"><span class="live-dot"></span>PAINEL EM TEMPO REAL</span><span class="pill" id="todayDate">—</span><button id="enableAudio" class="primary">Ativar alertas sonoros</button></div>
+    <div class="topright"><span class="pill"><span class="live-dot"></span>PAINEL EM TEMPO REAL</span><span class="pill" id="todayDate">—</span><button id="enableAudio" class="primary">Ativar alertas sonoros</button><button id="themeToggle" type="button" aria-label="Alternar modo claro e escuro">☀️ Modo claro</button></div>
   </header>
 
   <section class="hero">
@@ -273,6 +297,31 @@ if(document.getElementById('feedUrl').value){refreshFeed();feedTimer=setInterval
 function updatePermission(){const p=('Notification'in window)?Notification.permission:'unsupported';document.getElementById('permissionText').textContent=p==='granted'?'Permissão concedida':p==='denied'?'Permissão bloqueada':p==='unsupported'?'Não suportado':'Permissão ainda não solicitada';}
 ['sessionAlerts','highAlerts','mediumAlerts','leadTime'].forEach(id=>document.getElementById(id).addEventListener('change',()=>render(new Date())));
 updatePermission();render(new Date());checkNewsAlerts();setInterval(()=>render(new Date()),1000);setInterval(checkNewsAlerts,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkNewsAlerts();});window.addEventListener('focus',checkNewsAlerts);
+</script>
+
+
+<script>
+// Alternância de aparência com preferência salva neste navegador/dispositivo.
+(() => {
+  const button = document.getElementById('themeToggle');
+  if (!button) return;
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  const applyTheme = (theme) => {
+    const light = theme === 'light';
+    document.body.dataset.theme = light ? 'light' : 'dark';
+    button.textContent = light ? '🌙 Modo escuro' : '☀️ Modo claro';
+    button.setAttribute('aria-pressed', light ? 'true' : 'false');
+    if (metaTheme) metaTheme.setAttribute('content', light ? '#edf3fa' : '#080e19');
+  };
+  let saved = 'dark';
+  try { saved = localStorage.getItem('marketOpeningTheme') || 'dark'; } catch (e) {}
+  applyTheme(saved);
+  button.addEventListener('click', () => {
+    const next = document.body.dataset.theme === 'light' ? 'dark' : 'light';
+    applyTheme(next);
+    try { localStorage.setItem('marketOpeningTheme', next); } catch (e) {}
+  });
+})();
 </script>
 
 <script>
